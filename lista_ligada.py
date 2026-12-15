@@ -18,9 +18,27 @@ class ListaLigada:
             self.fim = novo
         self.tamanho += 1
 
+    def inserir_fim_0057(self, valor):
+        novo = No(valor)
+        if self.fim is None:          # lista vazia
+            self.inicio = novo
+            self.fim = novo
+        else:
+            self.fim.proximo = novo   # novo no último vagão
+            self.fim = novo           # novo passa a ser o último
+        self.tamanho += 1
 
-# teste
+    def mostrar_0057(self):
+        atual = self.inicio
+        while atual is not None:
+            print(atual.valor, end=" -> ")
+            atual = atual.proximo
+        print("None | tamanho:", self.tamanho)
+
+
+#teste
 lista = ListaLigada()
 lista.inserir_inicio_0057(10)
 lista.inserir_inicio_0057(15)
-print(lista.inicio.valor, lista.fim.valor, lista.tamanho)
+lista.inserir_fim_0057(17)
+lista.mostrar_0057()
